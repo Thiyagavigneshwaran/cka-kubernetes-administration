@@ -1,0 +1,187 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "8"
+    creationTimestamp: "2026-12-26T11:06:23Z"
+    generation: 11
+    labels:
+      app: web
+    name: web
+    namespace: default
+    resourceVersion: "30588"
+    uid: 628ca0c0-51a1-4c27-a7c9-076f40607899
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 6
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: web
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-26T11:26:57Z"
+        labels:
+          app: web
+      spec:
+        containers:
+        - env:
+          - name: APP_ENV
+            valueFrom:
+              configMapKeyRef:
+                key: APP_ENV
+                name: web-config
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: DB_PASSWORD
+                name: web-secret
+          image: nginx:1.28
+          imagePullPolicy: IfNotPresent
+          name: nginx
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - effect: NoSchedule
+          key: team
+          operator: Equal
+          value: db
+  status:
+    availableReplicas: 6
+    conditions:
+    - lastTransitionTime: "2026-12-26T11:06:24Z"
+      lastUpdateTime: "2026-12-26T11:06:24Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-26T11:06:23Z"
+      lastUpdateTime: "2026-12-26T11:29:44Z"
+      message: ReplicaSet "web-7745c67585" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 11
+    readyReplicas: 6
+    replicas: 6
+    terminatingReplicas: 0
+    updatedReplicas: 6
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-12-26T11:45:53Z"
+    labels:
+      app: web
+    name: web
+    namespace: default
+    resourceVersion: "30195"
+    uid: da4bf937-f89b-48f5-be79-1603f1024c9a
+  spec:
+    clusterIP: 10.107.146.99
+    clusterIPs:
+    - 10.107.146.99
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 80
+    selector:
+      app: web
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    creationTimestamp: "2026-12-26T11:46:09Z"
+    generation: 1
+    name: web
+    namespace: default
+    resourceVersion: "30967"
+    uid: 7a6070cc-62b6-4460-ab43-8f7acf5b693e
+  spec:
+    maxReplicas: 6
+    metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 20
+          type: Utilization
+      type: Resource
+    minReplicas: 2
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: web
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-26T11:46:09Z"
+      message: recent recommendations were higher than current one, applying the highest
+        recent recommendation
+      reason: ScaleDownStabilized
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-12-26T11:46:09Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-12-26T11:48:24Z"
+      message: the desired replica count is more than the maximum replica count
+      reason: TooManyReplicas
+      status: "True"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-12-26T11:47:09Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - resource:
+        current:
+          averageUtilization: 32
+          averageValue: 32m
+        name: cpu
+      type: Resource
+    currentReplicas: 6
+    desiredReplicas: 6
+    lastScaleTime: "2026-12-26T11:48:24Z"
+    observedGeneration: 1
+- apiVersion: v1
+  data:
+    APP_ENV: practice
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: "2026-12-26T11:07:28Z"
+    name: web-config
+    namespace: default
+    resourceVersion: "25575"
+    uid: 26f993eb-b328-4bf6-b124-2ebe422edef1
+kind: List
+metadata:
+  resourceVersion: ""

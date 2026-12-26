@@ -1,4 +1,4 @@
-terraform {
+git add README.md manifests/web.yaml ansible/node-setup.sh terraform/*.tf terraform/.terraform.lock.hclterraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"

@@ -40,8 +40,8 @@ Planned architecture:
 
 ## Project Roadmap
 
-- [ ] AWS infrastructure preparation
-- [ ] Kubernetes cluster installation
+- [x] AWS infrastructure preparation
+- [x] Kubernetes cluster installation
 - [ ] Cluster administration
 - [ ] Workload management
 - [ ] Kubernetes networking
