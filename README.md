@@ -43,7 +43,7 @@ Planned architecture:
 - [x] AWS infrastructure preparation
 - [x] Kubernetes cluster installation
 - [ ] Cluster administration
-- [ ] Workload management
+- [x] Workload management
 - [ ] Kubernetes networking
 - [ ] Persistent storage
 - [ ] Security and RBAC
