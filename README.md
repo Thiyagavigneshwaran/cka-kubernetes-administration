@@ -45,10 +45,10 @@ Planned architecture:
 - [ ] Cluster administration
 - [x] Workload management
 - [ ] Kubernetes networking
-- [ ] Persistent storage
-- [ ] Security and RBAC
+- [x] Persistent storage
+- [x] Security and RBAC
 - [ ] Troubleshooting and recovery
-- [ ] Monitoring and observability
+- [x] Monitoring and observability
 - [ ] Timed practical assessments
 
 ## Learning Objective
